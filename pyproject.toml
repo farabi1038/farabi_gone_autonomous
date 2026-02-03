@@ -1,0 +1,60 @@
+[project]
+name = "agent_farabi"
+version = "0.1.0"
+description = "agent_Farabi - Autonomous AI agent with MCP support, multi-provider LLMs, and skills system"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Ibne Farabi Shihab"}]
+dependencies = [
+    "anthropic[bedrock]>=0.40.0",
+    "boto3>=1.35.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "PyYAML>=6.0.0",
+    "rich>=13.0.0",
+    "typer>=0.12.0",
+    "aiohttp>=3.9.0",
+    "cryptography>=42.0.0",
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.24.0", "ruff>=0.6.0"]
+openai = ["openai>=1.0.0"]
+ollama = ["ollama>=0.3.0"]
+google = ["google-api-python-client>=2.100.0", "google-auth-oauthlib>=1.0.0"]
+gmail = ["google-api-python-client>=2.100.0", "google-auth-oauthlib>=1.0.0"]
+outlook = ["O365>=2.0.0"]
+slack = ["slack-sdk>=3.27.0"]
+telegram = ["python-telegram-bot>=21.0.0"]
+discord = ["discord.py>=2.3.0"]
+computer = ["pyautogui>=0.9.54", "playwright>=1.40.0"]
+all = [
+    "openai>=1.0.0",
+    "ollama>=0.3.0",
+    "google-api-python-client>=2.100.0",
+    "google-auth-oauthlib>=1.0.0",
+    "O365>=2.0.0",
+    "slack-sdk>=3.27.0",
+    "python-telegram-bot>=21.0.0",
+    "discord.py>=2.3.0",
+    "pyautogui>=0.9.54",
+    "playwright>=1.40.0",
+]
+
+[project.scripts]
+agent_farabi = "agent_farabi.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "S", "B", "C4", "UP"]
+ignore = ["S101"]

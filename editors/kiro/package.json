@@ -1,0 +1,175 @@
+{
+  "name": "agent_farabi-kiro",
+  "displayName": "agent_Farabi AI Agent",
+  "description": "agent_Farabi autonomous AI agent integration for Kiro IDE",
+  "version": "0.1.0",
+  "publisher": "ibnefarabishihab",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "farabi",
+    "automation",
+    "mcp"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agent_farabi.start",
+        "title": "agent_Farabi: Start Agent"
+      },
+      {
+        "command": "agent_farabi.stop",
+        "title": "agent_Farabi: Stop Agent"
+      },
+      {
+        "command": "agent_farabi.chat",
+        "title": "agent_Farabi: Open Chat"
+      },
+      {
+        "command": "agent_farabi.runTask",
+        "title": "agent_Farabi: Run Task"
+      },
+      {
+        "command": "agent_farabi.skills",
+        "title": "agent_Farabi: Manage Skills"
+      },
+      {
+        "command": "agent_farabi.marketplace",
+        "title": "agent_Farabi: Open Marketplace"
+      },
+      {
+        "command": "agent_farabi.webhooks",
+        "title": "agent_Farabi: Manage Webhooks"
+      },
+      {
+        "command": "agent_farabi.triggers",
+        "title": "agent_Farabi: Manage Triggers"
+      },
+      {
+        "command": "agent_farabi.memory",
+        "title": "agent_Farabi: View Memory"
+      },
+      {
+        "command": "agent_farabi.status",
+        "title": "agent_Farabi: Show Status"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "farabi",
+          "title": "agent_Farabi",
+          "icon": "resources/farabi-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "farabi": [
+        {
+          "id": "agent_farabi.chat",
+          "name": "Chat",
+          "type": "webview"
+        },
+        {
+          "id": "agent_farabi.skills",
+          "name": "Skills"
+        },
+        {
+          "id": "agent_farabi.memory",
+          "name": "Memory"
+        },
+        {
+          "id": "agent_farabi.events",
+          "name": "Events"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "agent_Farabi",
+      "properties": {
+        "agent_farabi.workspaceDir": {
+          "type": "string",
+          "default": "~/.agent_farabi",
+          "description": "agent_Farabi workspace directory"
+        },
+        "agent_farabi.provider": {
+          "type": "string",
+          "enum": ["bedrock", "openai", "anthropic", "ollama"],
+          "default": "bedrock",
+          "description": "Default LLM provider"
+        },
+        "agent_farabi.model": {
+          "type": "string",
+          "default": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+          "description": "Default model ID"
+        },
+        "agent_farabi.sandboxMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable sandbox mode for security"
+        },
+        "agent_farabi.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-start agent on IDE launch"
+        },
+        "agent_farabi.webhookPort": {
+          "type": "number",
+          "default": 8765,
+          "description": "Port for webhook server"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "agent_farabi.runTask",
+          "group": "farabi"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "agent_farabi.marketplace",
+          "when": "view == farabi.skills",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "agent_farabi.chat",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.0.0"
+  }
+}
